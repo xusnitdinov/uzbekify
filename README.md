@@ -8,7 +8,28 @@
 
 ## Install
 
-Clone the repo and build it. Node 18 or newer. This is the path that works today:
+Not on the npm registry yet. `uzbekify`, `uzpro`, and `@xusnitdinov/uzbekify`
+all 404. Install from GitHub instead (Node 18 or newer):
+
+```bash
+npm install -g github:xusnitdinov/uzbekify
+uzbekify --version
+uzpro --version
+```
+
+That prints `uzbekify 3.0.0 (bin: uzpro / uzbekify / uzpro-mcp)`.
+`uzbekify` and `uzpro` are the same CLI. npm clones the repo, `prepare`
+compiles it, and the install puts both commands on your PATH. A global
+install also runs `uzbekify init` for agents it finds. Fully offline after
+install, no API keys.
+
+`init` targets: Claude Code, Cursor, Codex, Windsurf, Gemini CLI, Copilot.
+Each gets the skill folder (SKILL.md, references, playbooks, examples), an
+instructions snippet, and MCP config where that agent supports it
+(`uzpro-mcp`, stdio). Flags: `--all`, `--dry-run`, `--force`, `--agent <id>`.
+JSON output is stable and documented in `schemas/`.
+
+Clone and build if you want the source checkout instead:
 
 ```bash
 git clone https://github.com/xusnitdinov/uzbekify.git
@@ -18,39 +39,8 @@ npm run build
 node dist/cli.js --version
 ```
 
-That prints `uzbekify 3.0.0 (bin: uzpro / uzbekify / uzpro-mcp)`.
-`node dist/cli.js` is the program. `uzbekify` and `uzpro` are that same CLI.
-Later examples that say `uzpro` mean this program.
-
-```bash
-node dist/cli.js lint file.md
-node dist/cli.js score file.md --min 90
-node dist/cli.js init --dry-run
-```
-
-`init` installs the skill for whichever of these it finds: Claude Code,
-Cursor, Codex, Windsurf, Gemini CLI, Copilot. Each target gets the skill
-folder (SKILL.md, references, playbooks, examples), an instructions snippet,
-and MCP config where that agent supports it (`uzpro-mcp`, stdio). Other
-flags: `--all`, `--force`, `--agent <id>`. Fully offline, no API keys.
-JSON output is stable and documented in `schemas/`.
-
-To put `uzbekify` and `uzpro` on your PATH, link this checkout. npm
-symlinks the folder, so keep the clone where it is. Your npm global prefix
-needs to be writable (a normal nvm setup). If npm reports `EACCES`, stay
-with `node dist/cli.js`.
-
-```bash
-npm install -g .
-uzbekify --version
-uzpro --version
-```
-
-There is no npm package yet. `uzbekify`, `uzpro`, and `@xusnitdinov/uzbekify`
-all 404, and `npx uzbekify` 404s with them.
-`npm install -g github:xusnitdinov/uzbekify` fails too: `dist/` is not in
-git, and the `files` list ships the skill docs without the compiled CLI or
-`scripts/postinstall.js`, so npm errors and installs no binary.
+`node dist/cli.js` is the same program. Later examples that say `uzpro` mean
+that CLI.
 
 **CORE MISSION:** AI models write robotic Uzbek because they learned from
 Wikipedia and officialese. The single goal of uzbek-humanizer-pro is Uzbek
