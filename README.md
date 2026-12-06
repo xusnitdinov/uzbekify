@@ -9,33 +9,33 @@
 ## Install
 
 Not on the npm registry yet. `uzbekify`, `uzpro`, and `@xusnitdinov/uzbekify`
-all 404. Install from GitHub instead (Node 18 or newer):
+all 404. Install from GitHub (Node 18 or newer):
 
 ```bash
 npm install -g github:xusnitdinov/uzbekify
 uzbekify --version
 uzpro --version
+uzbekify init
 ```
 
 That prints `uzbekify 3.0.0 (bin: uzpro / uzbekify / uzpro-mcp)`.
-`uzbekify` and `uzpro` are the same CLI. npm clones the repo, `prepare`
-compiles it, and the install puts both commands on your PATH. A global
-install also runs `uzbekify init` for agents it finds. Fully offline after
-install, no API keys.
+`uzbekify` and `uzpro` are the same CLI. The compiled program is in the
+repo, so the install does not build anything. Fully offline, no API keys.
 
-`init` targets: Claude Code, Cursor, Codex, Windsurf, Gemini CLI, Copilot.
-Each gets the skill folder (SKILL.md, references, playbooks, examples), an
-instructions snippet, and MCP config where that agent supports it
-(`uzpro-mcp`, stdio). Flags: `--all`, `--dry-run`, `--force`, `--agent <id>`.
-JSON output is stable and documented in `schemas/`.
+`uzbekify init` wires the skill into whichever of these it finds: Claude
+Code, Cursor, Codex, Windsurf, Gemini CLI, Copilot. Each gets the skill
+folder (SKILL.md, references, playbooks, examples), an instructions snippet,
+and MCP config where that agent supports it (`uzpro-mcp`, stdio). Flags:
+`--all`, `--dry-run`, `--force`, `--agent <id>`. JSON output is stable and
+documented in `schemas/`.
 
-Clone and build if you want the source checkout instead:
+Clone and compile from source instead:
 
 ```bash
 git clone https://github.com/xusnitdinov/uzbekify.git
 cd uzbekify
 npm install
-npm run build
+npm run compile
 node dist/cli.js --version
 ```
 
@@ -262,7 +262,7 @@ lower than v1's (0.9 vs 1.1).**
 
 ```bash
 npm install
-npm run build
+npm run compile
 npm test          # 262 unit tests
 npm run mine      # re-mine research/corpus → src/data/corpus-stats.json
 npm run gen:data  # regenerate glossary/calque/synonym data from references

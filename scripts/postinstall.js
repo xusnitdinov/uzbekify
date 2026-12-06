@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /**
- * uzbekify postinstall — safe, idempotent, never fails the install.
+ * Optional agent wiring. Not an npm lifecycle script: a `postinstall` or
+ * `prepare` entry makes `npm install -g github:...` run a nested install
+ * that inherits the global prefix and fails. Run `uzbekify init` after
+ * install, or `node scripts/postinstall.js` yourself.
  *
  * Behavior:
  * - CI environments or UZBEKIFY_NO_INIT=1 → print "run: uzbekify init" and exit 0.
- * - Local (non-global) installs → print a hint and exit 0 (no filesystem writes).
- * - Global installs (npm install -g uzbekify) → auto-detect installed agents
+ * - Local (non-global) runs → print a hint and exit 0 (no filesystem writes).
+ * - Global runs (npm_config_global=true) → auto-detect installed agents
  *   and install the skill for each (same as `uzbekify init`), then print what
  *   happened. Any error is caught and reported; exit code stays 0.
- * - npm --ignore-scripts skips this file entirely by design.
  */
 import os from "node:os";
 
