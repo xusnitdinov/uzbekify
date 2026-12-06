@@ -4,10 +4,21 @@
 > makes AI-written Uzbek sound like a real person wrote it. Successor to
 > uzbek-humanizer. Fully offline, no API keys.
 
+Built with Grok models in Grok Build (formerly Cursor).
+
 ## Install
 
-npm install -g uzbekify      (auto-wires detected agents; or run: uzbekify init)
-npx uzbekify init            (alternative: explicit, idempotent, --all/--dry-run)
+Not on npm. uzbekify, uzpro, and @xusnitdinov/uzbekify all 404, and
+`npm install -g github:xusnitdinov/uzbekify` does not install a CLI.
+Clone and build (Node 18+):
+
+git clone https://github.com/xusnitdinov/uzbekify.git
+cd uzbekify
+npm install
+npm run build
+node dist/cli.js --version          (uzbekify and uzpro are this program)
+node dist/cli.js init --dry-run     (--all / --force / --agent ID)
+npm install -g .                    (optional PATH link; keep the clone)
 
 ## CLI (bins: uzbekify, uzpro, uzpro-mcp)
 

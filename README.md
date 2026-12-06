@@ -4,20 +4,53 @@
 `uzpro`. The v1 skill (`uzbek-humanizer`) stays unmodified in
 `reference-v1/` as the benchmark baseline.
 
-## Install (zero friction)
+**Built with Grok.** This project was built with Grok models in Grok Build (formerly Cursor).
+
+## Install
+
+Clone the repo and build it. Node 18 or newer. This is the path that works today:
 
 ```bash
-npm install -g uzbekify   # postinstall auto-detects your agents and wires the skill
-uzbekify init             # or run it explicitly: --all, --dry-run, --force, --agent <id>
-npx uzbekify init         # alternative without a global install
+git clone https://github.com/xusnitdinov/uzbekify.git
+cd uzbekify
+npm install
+npm run build
+node dist/cli.js --version
 ```
 
-Detected targets: Claude Code, Cursor, Codex, Windsurf, Gemini CLI, Copilot.
-Each gets the skill folder (SKILL.md + references + playbooks + examples),
-an AGENTS.md / rules / instructions snippet, and MCP config where supported
-(`uzpro-mcp`, stdio). Idempotent, CI-safe, never fails an install. Fully
-offline, no API keys; `uzpro lint` starts in ~70 ms. JSON output is stable
-and documented in `schemas/`.
+That prints `uzbekify 3.0.0 (bin: uzpro / uzbekify / uzpro-mcp)`.
+`node dist/cli.js` is the program. `uzbekify` and `uzpro` are that same CLI.
+Later examples that say `uzpro` mean this program.
+
+```bash
+node dist/cli.js lint file.md
+node dist/cli.js score file.md --min 90
+node dist/cli.js init --dry-run
+```
+
+`init` installs the skill for whichever of these it finds: Claude Code,
+Cursor, Codex, Windsurf, Gemini CLI, Copilot. Each target gets the skill
+folder (SKILL.md, references, playbooks, examples), an instructions snippet,
+and MCP config where that agent supports it (`uzpro-mcp`, stdio). Other
+flags: `--all`, `--force`, `--agent <id>`. Fully offline, no API keys.
+JSON output is stable and documented in `schemas/`.
+
+To put `uzbekify` and `uzpro` on your PATH, link this checkout. npm
+symlinks the folder, so keep the clone where it is. Your npm global prefix
+needs to be writable (a normal nvm setup). If npm reports `EACCES`, stay
+with `node dist/cli.js`.
+
+```bash
+npm install -g .
+uzbekify --version
+uzpro --version
+```
+
+There is no npm package yet. `uzbekify`, `uzpro`, and `@xusnitdinov/uzbekify`
+all 404, and `npx uzbekify` 404s with them.
+`npm install -g github:xusnitdinov/uzbekify` fails too: `dist/` is not in
+git, and the `files` list ships the skill docs without the compiled CLI or
+`scripts/postinstall.js`, so npm errors and installs no binary.
 
 **CORE MISSION:** AI models write robotic Uzbek because they learned from
 Wikipedia and officialese. The single goal of uzbek-humanizer-pro is Uzbek
