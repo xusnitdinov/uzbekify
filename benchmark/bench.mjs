@@ -547,7 +547,7 @@ function runReport() {
   L("## Reproduce");
   L();
   L("```bash");
-  L("npm run build");
+  L("npm run compile");
   L("npm run bench            # metrics + judge packs + report (uses saved outputs/judgments)");
   L("sha256sum -c <<< \"$(grep heldout benchmark/HASHES)\"   # items frozen");
   L("```");

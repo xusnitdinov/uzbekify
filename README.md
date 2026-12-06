@@ -4,20 +4,43 @@
 `uzpro`. The v1 skill (`uzbek-humanizer`) stays unmodified in
 `reference-v1/` as the benchmark baseline.
 
-## Install (zero friction)
+**Built with Grok.** This project was built with Grok models in Grok Build (formerly Cursor).
+
+## Install
+
+Not on the npm registry yet. `uzbekify`, `uzpro`, and `@xusnitdinov/uzbekify`
+all 404. Install from GitHub (Node 18 or newer):
 
 ```bash
-npm install -g uzbekify   # postinstall auto-detects your agents and wires the skill
-uzbekify init             # or run it explicitly: --all, --dry-run, --force, --agent <id>
-npx uzbekify init         # alternative without a global install
+npm install -g github:xusnitdinov/uzbekify
+uzbekify --version
+uzpro --version
+uzbekify init
 ```
 
-Detected targets: Claude Code, Cursor, Codex, Windsurf, Gemini CLI, Copilot.
-Each gets the skill folder (SKILL.md + references + playbooks + examples),
-an AGENTS.md / rules / instructions snippet, and MCP config where supported
-(`uzpro-mcp`, stdio). Idempotent, CI-safe, never fails an install. Fully
-offline, no API keys; `uzpro lint` starts in ~70 ms. JSON output is stable
-and documented in `schemas/`.
+That prints `uzbekify 3.0.0 (bin: uzpro / uzbekify / uzpro-mcp)`.
+`uzbekify` and `uzpro` are the same CLI. The compiled program is in the
+repo, so the install does not build anything. Fully offline, no API keys.
+
+`uzbekify init` wires the skill into whichever of these it finds: Claude
+Code, Cursor, Codex, Windsurf, Gemini CLI, Copilot. Each gets the skill
+folder (SKILL.md, references, playbooks, examples), an instructions snippet,
+and MCP config where that agent supports it (`uzpro-mcp`, stdio). Flags:
+`--all`, `--dry-run`, `--force`, `--agent <id>`. JSON output is stable and
+documented in `schemas/`.
+
+Clone and compile from source instead:
+
+```bash
+git clone https://github.com/xusnitdinov/uzbekify.git
+cd uzbekify
+npm install
+npm run compile
+node dist/cli.js --version
+```
+
+`node dist/cli.js` is the same program. Later examples that say `uzpro` mean
+that CLI.
 
 **CORE MISSION:** AI models write robotic Uzbek because they learned from
 Wikipedia and officialese. The single goal of uzbek-humanizer-pro is Uzbek
@@ -239,7 +262,7 @@ lower than v1's (0.9 vs 1.1).**
 
 ```bash
 npm install
-npm run build
+npm run compile
 npm test          # 262 unit tests
 npm run mine      # re-mine research/corpus → src/data/corpus-stats.json
 npm run gen:data  # regenerate glossary/calque/synonym data from references
